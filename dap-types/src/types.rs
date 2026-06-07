@@ -230,6 +230,10 @@ pub enum OutputEventCategory {
     /// Show the output as error program output from the debuggee.
     #[serde(rename = "stderr")]
     Stderr,
+    /// Send the output to telemetry instead of showing it to the user.
+    // manual edit on github
+    #[serde(rename = "telemetry")]
+    Telemetry,    
     #[serde(other)]
     Unknown,
 }
