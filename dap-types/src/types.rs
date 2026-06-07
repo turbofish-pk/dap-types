@@ -230,9 +230,6 @@ pub enum OutputEventCategory {
     /// Show the output as error program output from the debuggee.
     #[serde(rename = "stderr")]
     Stderr,
-    /// Send the output to telemetry instead of showing it to the user.
-    #[serde(rename = "telemetry")]
-    Telemetry,
     #[serde(other)]
     Unknown,
 }
@@ -1999,11 +1996,6 @@ pub struct Message {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     pub variables: Option<serde_json::Value>,
-    /// If true send to telemetry.
-    #[serde(rename = "sendTelemetry")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[serde(default)]
-    pub send_telemetry: Option<bool>,
     /// If true show user.
     #[serde(rename = "showUser")]
     #[serde(skip_serializing_if = "Option::is_none")]
